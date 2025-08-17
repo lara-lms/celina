@@ -29,7 +29,8 @@ class Level(db.Model):
     name = db.Column(db.String(100), nullable=False)
     matrix = db.Column(db.Text, nullable=False)  
 
-db.create_all()
+with app.app_context():
+    db.create_all()
 
 @app.route('/register', methods=['POST'])
 def register():

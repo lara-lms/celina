@@ -2,6 +2,6 @@ flask_sqlalchemy
 flask
 flask_bcrypt
 flask_jwt_extended
-psycopg2
+psycopg2-binary
 flask-cors
 flask_socketio
