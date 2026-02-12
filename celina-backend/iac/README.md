@@ -18,24 +18,24 @@ Para que o deploy seja realizado com sucesso, os manifestos `backend-secret.yaml
 Para realizar o deploy do secret do backend execute o comando abaixo:
 
 ```shell
-NAMESPACE= PASSWORD= envsubst < backend-secret.yaml | kubectl apply -f -
+NAMESPACE= DB_URL= envsubst < backend-secret.yaml | kubectl apply -f -
 ```
 
 Em que:
 
 - NAMESPACE: o namespace do ambiente que deseja realizar o deploy, pode ser lara-production our lara-development 
-- PASSWORD: a senha do banco postgres
+- DB_URL: a URL para conectar no banco de dados, com todos os parametros necessarios como senha e nome de usuário. No formato: postgresql://celina-user:{senha}>@celina-postgres:5432/celina-database
 
 Para realizar o deploy do secret de banco de dados execute o comando abaixo:
 
 ```shell
-NAMESPACE= DB_URL= envsubst < database-secret.yaml | kubectl apply -f -
+NAMESPACE= PASSWORD= envsubst < database-secret.yaml | kubectl apply -f -
 ```
 
 Em que:
 
 - NAMESPACE: o namespace do ambiente que deseja realizar o deploy, pode ser lara-production our lara-development
-- DB_URL: a URL para conectar no banco de dados, com todos os parametros necessarios como senhar e nome de usuário. No formato: postgresql://celina-user:{senha}>@celina-postgres:5432/celina-database
+- PASSWORD: a senha do banco postgres
 
 ## Realizar deploy das rotas http
 

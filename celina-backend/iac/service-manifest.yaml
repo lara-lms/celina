@@ -1,24 +1,12 @@
 # Database
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: celina-postgres-pvc
-  namespace: "${NAMESPACE}"
-spec:
-  resources:
-    requests:
-      storage: 8Gi
-  volumeMode: Filesystem
-  accessModes:
-    - ReadWriteOnce
----
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: celina-postgres
   namespace: "${NAMESPACE}"
 spec:
   replicas: 1
+  serviceName: "celina-postgres"
   selector:
     matchLabels:
       app: celina-postgres
@@ -29,7 +17,7 @@ spec:
     spec:
       containers:
         - name: celina-postgres
-          image: bitnami/postgresql:latest # TODO define a version for this image
+          image: bitnami/postgresql@sha256:f90843c055d10ba444f727fc0a9433a5b67d76630a3dea03570b56c3bc8e01fc
           resources:
             limits:
               memory: "256Mi"
@@ -52,18 +40,24 @@ spec:
           volumeMounts:
             - name: celina-postgres-storage
               mountPath: /bitnami/postgresql
-      volumes:
-        - name: celina-postgres-storage
-          persistentVolumeClaim:
-            claimName: celina-postgres-pvc
+  volumeClaimTemplates:
+    - metadata:
+        name: celina-postgres-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 8Gi
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: celina-postgres
+  labels:
+    app: celina-postgres
   namespace: "${NAMESPACE}"
 spec:
-  type: ClusterIP
+  clusterIP: None
   selector:
     app: celina-postgres
   ports:
