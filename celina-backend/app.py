@@ -29,7 +29,8 @@ class Level(db.Model):
     name = db.Column(db.String(100), nullable=False)
     matrix = db.Column(db.Text, nullable=False)  
 
-db.create_all()
+with app.app_context():
+    db.create_all()
 
 @app.route('/register', methods=['POST'])
 def register():
@@ -53,7 +54,7 @@ def login():
     data = request.json
     user = User.query.filter_by(username=data['username']).first()
     if user and bcrypt.check_password_hash(user.password, data['password']):
-        access_token = create_access_token(identity=user.id)
+        access_token = create_access_token(identity=str(user.id))
         return jsonify({'access_token': access_token}), 200
     else:
         return jsonify({'message': 'Invalid username or password'}), 401
